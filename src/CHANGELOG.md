@@ -1,3 +1,6 @@
+## 1.9.133 (Horizon) — Match current Semrush check labels
+- Updated the 21 excluded-check names to match Semrush’s current labels, including HTTPS singular, H1/title wording, and the separate outgoing internal/external nofollow checks.
+
 ## 1.9.132 (Horizon) — Wait for Semrush Site Audit search
 - Wait for the Site Audit project search field to render after navigation instead of checking the page only once. If it remains unavailable, report the actual page title and URL for diagnosis.
 
