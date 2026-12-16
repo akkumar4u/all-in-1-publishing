@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.128 (Horizon) — Enforce Landing image dimensions and file-size limit
+- Landing images are cropped to exactly 1400 × 500px. Every processed image is compressed below 990 KB; image sources above 1920px are resized proportionally before framing.
+
+
 ## 1.9.127 (Horizon) — Respect WordPress image dimension limit
 - Resize images proportionally when either dimension exceeds 1920px, even when the file is already under 990 KB. Preserve the existing crop/framing workflow and compression limit.
 

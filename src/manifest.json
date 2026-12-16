@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Content Studio",
   "description": "Hub Publisher (DI Page Composer hub pages) + Auto Publishing (Google Doc → WordPress blog post), combined into one extension.",
-  "version": "1.9.127",
+  "version": "1.9.128",
   "permissions": [
     "alarms",
     "storage",
@@ -44,7 +44,7 @@
       "run_at": "document_start"
     }
   ],
-  "version_name": "1.9.127 (image-dimension-cap)",
+  "version_name": "1.9.128 (landing-image-1400x500-990kb)",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
