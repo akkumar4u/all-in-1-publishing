@@ -1,3 +1,7 @@
+## 1.9.130 (Horizon) — Semrush technical audit
+- Added a Semrush Audit tool to the extension menu. It loads Salesforce account/domain details, searches existing Site Audit projects, applies the 21 requested excluded checks, and reruns only after all checks are found and verified.
+- Existing publishing actions remain separate. Missing or ambiguous projects and checks stop safely before rerun.
+
 # Changelog
 
 ## 1.9.129 (Horizon) — Download final-size framed images
@@ -808,13 +812,3 @@ Newest first. Format: **version (zip)** — what changed → files touched.
 ## 1.6.13 (zip v50) — Disclaimer switch + popup message
 - `BLOG_APPEND_DISCLAIMER` / `HUB_APPEND_DISCLAIMER` = `false`: disclaimer is cut out of the article but not added; popup says "found in the doc but NOT added — add it by hand".
 → `blog_parser.js`, `hub_parser.js`, `hub_popup.js`
-
-
-
-
-
-
-
-
-
-

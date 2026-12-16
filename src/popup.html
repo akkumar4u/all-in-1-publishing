@@ -26,6 +26,7 @@
       <button type="button" class="qt-menu-item" data-tool="blog" data-quick-tool="blog" title="Blog Feed code" aria-label="Blog Feed code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5M6 8h.01M6 12h.01M6 16h.01"/></svg></button>
       <button type="button" class="qt-menu-item" data-tool="inventory" data-quick-tool="inventory" title="Inventory wrapper code" aria-label="Inventory wrapper code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 2-6h12l2 6v5H4zM6 13h12M7 18v2m10-2v2M7.5 10h9"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg></button>
       <button type="button" class="qt-menu-item" data-tool="hub" data-quick-tool="hub" title="Hub page code" aria-label="Hub page code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M8 16l-1.5 1.5a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0M16 8l1.5-1.5a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0" transform="translate(2 0) scale(.85)"/></svg></button>
+      <button type="button" class="qt-menu-item" data-tool="semrush" data-quick-tool="semrush" title="Semrush technical audit" aria-label="Semrush technical audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M7 15l4-4 3 2 5-7"/><circle cx="19" cy="6" r="1.5"/></svg></button>
       <span id="extension-version" class="extension-version" aria-label="Version 1.1">V1.1</span>
     </nav>    <main><div id="main-content">
       <!-- ══════════════════ HUB PUBLISHER — markup unchanged from the original extension ══════════════════ -->
@@ -501,6 +502,7 @@
         <section class="qt-panel" data-panel="blog"><div class="qt-card"><h2>Blog Feed Code</h2><p class="subtle">“More from” blog feed row.</p><textarea class="code-output" id="blog-code" rows="7" readonly></textarea><button class="copy-output" data-copy="blog-code" type="button">Copy code</button></div></section>
         <section class="qt-panel" data-panel="inventory"><div class="qt-card"><h2>Inventory Content Wrapper</h2><p class="subtle">Paste inventory content inside the max-width wrapper.</p><label>Inventory content<textarea id="inventory-input" rows="7" placeholder="Paste inventory HTML here…"></textarea></label><label>Generated code<textarea id="inventory-code" rows="10" readonly></textarea></label><button class="copy-output" data-copy="inventory-code" type="button">Copy code</button></div></section>
         <section class="qt-panel" data-panel="hub"><div class="qt-card"><h2>Hub Page Linking Code</h2><p class="subtle">Creates the button/link snippet for a hub page.</p><label>Link text<input id="hub-anchor" type="text" placeholder="e.g. 2026 BMW X7 Overview"></label><label>Page URL<input id="hub-url" type="text" placeholder="/bmw-research/2026-bmw-x7-overview/"></label><label>Button classes<input id="hub-classes" type="text" value="button primary-button"></label><label>Generated code<textarea id="hub-code" rows="4" readonly></textarea></label><button class="copy-output" data-copy="hub-code" type="button">Copy code</button></div></section>
+        <section class="qt-panel" data-panel="semrush"><div class="qt-card"><h2>Semrush Technical Audit</h2><p class="subtle">Find the Salesforce account in Site Audit, apply the 21 requested exclusions, then rerun its campaign.</p><label>Salesforce account<input id="semrush-account" type="text" autocomplete="off" placeholder="Account name"></label><label>Website / domain<input id="semrush-domain" type="text" autocomplete="off" placeholder="https://www.example.com"></label><div class="actions"><button id="semrush-load-salesforce" class="secondary" type="button">Load Salesforce account</button><button id="semrush-run" type="button">Find audit and rerun</button></div><p id="semrush-status" class="status" role="status"></p><small id="semrush-detail" class="subtle"></small></div></section>
       </div>    </main>
 
     <!-- Hub Publisher: original classic scripts, unchanged — they already share
@@ -528,6 +530,7 @@
     <script type="module" src="salesforce/sf_popup.js"></script>
     <script type="module" src="vrp_pages.js"></script>
     <script type="module" src="images/img_popup.js"></script>
+    <script type="module" src="semrush_audit.js"></script>
     <!-- Temporarily paused along with the auto-run controls above. Restore both together. -->
     <!-- <script type="module" src="autorun_popup.js"></script> -->
   </body>
