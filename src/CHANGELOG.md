@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.129 (Horizon) — Download final-size framed images
+- Image search downloads now use the final crop: Landing 1400 × 500px, Blog 1000 × 400px. The Save button waits for framing and keeps the file at or below 990 KB.
+
+
 ## 1.9.128 (Horizon) — Enforce Landing image dimensions and file-size limit
 - Landing images are cropped to exactly 1400 × 500px. Every processed image is compressed below 990 KB; image sources above 1920px are resized proportionally before framing.
 
