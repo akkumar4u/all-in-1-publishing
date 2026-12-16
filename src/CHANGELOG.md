@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.126 (Horizon) — Match Blog to the Landing workflow
+- Reordered Blog review to follow the Landing sequence: Google Doc import, CTA code, title and slug, Category/Author, image, SEO/content, links, preview, then Hub Code.
+- Reused Landing Page form and CTA preview styling in the Blog panel; author selection remains matched from the website domain.
+- Restored the prior image-crop shortcut behavior after backing out the most recent fixed-output-size change.
+
+
 ## 1.9.86 (Horizon) — Strip escaped Docs comments and show Blog Hub Code
 - Strip complete Google Docs `docos-*` comment threads before parsing, including when comment markup is HTML-escaped; Hub/Landing/Comparison and Blog parsers both handle it.
 - Blog Hub page Linking Code is now generated and shown as soon as a Blog draft is imported, without requiring Generate Preview first.

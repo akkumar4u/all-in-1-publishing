@@ -62,3 +62,18 @@
 .il-panel .il-suggest div:hover, .il-panel .il-suggest div.on { background: #e8f4ee; }
 .il-panel .il-suggest b { color: #17302a; overflow-wrap: anywhere; }
 .il-panel .il-suggest span { color: #6b8580; overflow-wrap: anywhere; }
+
+/* Google Doc external links: names stay visible, full URL/status table expands on demand. */
+.il-external-checks { display:block; margin:8px 0 10px; padding:9px; border:1px solid #d8e2de; border-radius:8px; background:#f8fbf9; }
+.il-external-checks > strong { display:block; margin-bottom:6px; font-size:11px; color:#20342e; }
+.il-external-names { display:flex; flex-wrap:wrap; gap:5px; margin:4px 0 7px; }
+.il-external-name { display:inline-block; max-width:100%; padding:3px 7px; border:1px solid currentColor; border-radius:999px; font-size:10px; font-weight:650; overflow-wrap:anywhere; }
+.il-external-details { margin-top:5px; }
+.il-external-details > summary { cursor:pointer; color:#354a43; font-size:10px; font-weight:650; }
+.il-external-table-wrap { max-width:100%; margin-top:6px; overflow:auto; border:1px solid #dbe6e1; border-radius:6px; background:#fff; }
+.il-external-table-wrap table { width:100%; min-width:440px; border-collapse:collapse; font-size:10px; }
+.il-external-table-wrap th, .il-external-table-wrap td { padding:6px 7px; border-bottom:1px solid #edf1ef; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.il-external-table-wrap th { background:#f1f5f3; color:#40554d; font-weight:700; }
+.il-external-table-wrap td a { color:#304f73; overflow-wrap:anywhere; }
+.il-external-table-wrap tr:last-child td { border-bottom:0; }
+.il-external-table-wrap td.il-external-404, .il-external-table-wrap td.il-external-ok, .il-external-table-wrap td.il-external-warn { font-weight:650; }

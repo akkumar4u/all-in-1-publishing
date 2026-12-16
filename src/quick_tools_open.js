@@ -1,0 +1,4 @@
+const toolTitles={image:"Image search",pretty:"Pretty Content",contact:"Contact Form Code",blog:"Blog Feed Code",inventory:"Inventory Wrapper Code",hub:"Hub Page Code"};
+const content=document.querySelector("#main-content"),tools=document.querySelector("#quick-tools-inline"),title=document.querySelector("#qt-inline-title");
+document.querySelectorAll("[data-quick-tool]").forEach(button=>button.addEventListener("click",()=>{if(!content||!tools)return;content.hidden=true;tools.hidden=false;title.textContent=toolTitles[button.dataset.quickTool]||"Quick tool";document.querySelectorAll("[data-quick-tool]").forEach(item=>item.classList.toggle("active",item===button))}));
+document.querySelector("#qt-back")?.addEventListener("click",()=>{if(!content||!tools)return;tools.hidden=true;content.hidden=false;document.querySelectorAll("[data-quick-tool]").forEach(item=>item.classList.remove("active"))});

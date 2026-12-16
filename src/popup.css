@@ -19,3 +19,14 @@ h1 { font-size: 18px; margin: 0 0 16px; }
 .tool-name { display: block; font-size: 13px; font-weight: 700; color: #194746; }
 .tool-desc { display: block; font-size: 11px; color: #5e7d77; margin-top: 3px; }
 .hint { font-size: 11px; color: #687a76; margin-top: 4px; }
+
+.cta-preview-wrap { margin:8px 0 10px; }
+.cta-preview-wrap > strong { display:block; margin-bottom:6px; font-size:11px; }
+.cta-preview { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:38px; padding:8px; border:1px solid #d9dfdd; border-radius:8px; background:#fafbfb; }
+.cta-preview-item { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.cta-preview-button { display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border:1px solid #222; border-radius:5px; background:#222; color:#fff; font-size:11px; font-weight:650; }
+.cta-preview-button.is-ok { border-color:#198754; background:#e9f7ef; color:#12633c; }
+.cta-preview-button.is-error { border-color:#c62828; background:#fff0f0; color:#a31e1e; }
+.cta-preview-button.is-warn { border-color:#a87800; background:#fff8e2; color:#745500; }
+.cta-preview-button.is-pending { border-color:#8c9693; background:#f2f4f3; color:#343a38; }
+#comparison-button-results { display:none; }

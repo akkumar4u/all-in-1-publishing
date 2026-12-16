@@ -114,3 +114,75 @@
 #panel-blog .blog-hub-link-editor select { min-width:0; width:100%; margin:0; }
 #panel-blog .blog-hub-link-editor button { margin:0; white-space:nowrap; }
 #panel-blog .blog-hub-link-editor small { grid-column:1/-1; color:#626b69; font-size:10px; }
+
+#panel-blog .blog-rendered-preview{margin:14px 0}
+#panel-blog .blog-rendered-paper{max-height:520px;overflow:auto;padding:20px;background:#fff;border:1px solid #d9e4e0;border-radius:10px;color:#20252b;box-shadow:0 2px 8px rgba(16,24,40,.05)}
+#panel-blog .blog-rendered-paper h1{margin:0 0 16px;font:700 25px/1.25 system-ui,sans-serif}
+#panel-blog .blog-rendered-image{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:6px;margin:0 0 16px}
+#panel-blog .blog-rendered-content{font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+#panel-blog .blog-rendered-content h2,#panel-blog .blog-rendered-content h3{line-height:1.3;margin:22px 0 10px}
+#panel-blog .blog-rendered-content ul,#panel-blog .blog-rendered-content ol{padding-left:24px}
+#panel-blog .blog-rendered-content img{max-width:100%;height:auto}
+/* Match Blog Publishing to the shared Landing Page form rhythm. */
+#panel-blog { margin-top: 0; }
+#panel-blog .blog-flow-heading { display:flex; flex-direction:column; gap:3px; margin:0 0 12px; padding:0 1px 10px; border-bottom:1px solid #e2e5e5; }
+#panel-blog .blog-flow-heading strong { color:#171717; font-size:15px; font-weight:700; }
+#panel-blog .blog-flow-heading small { color:#606565; font-size:10px; line-height:1.45; }
+#panel-blog .card { margin:0 0 10px; padding:12px; border:1px solid #dedfdf; border-radius:8px; background:#fff; box-shadow:none; }
+#panel-blog .form-card label, #panel-blog .import-card label { color:#202020; font-size:11px; font-weight:650; letter-spacing:0; }
+#panel-blog .form-card input:not([type="checkbox"]), #panel-blog .form-card select, #panel-blog .form-card textarea, #panel-blog .import-card input { border:1px solid #d5d7d7; border-radius:6px; background:#fafafa; color:#171717; }
+#panel-blog .form-card input:focus, #panel-blog .form-card select:focus, #panel-blog .form-card textarea:focus { outline:2px solid #222; outline-offset:1px; border-color:#222; box-shadow:none; }
+#panel-blog .blog-image-heading { border-color:#e5e5e5; }
+#panel-blog .blog-image-mark { border-radius:6px; }
+#panel-blog .blog-image-heading h2, #panel-blog .form-card h2 { color:#171717; }
+#panel-blog .blog-image-fetch, #panel-blog #blog-image-fetch { background:#171717 !important; }
+#panel-blog .blog-button-review { border-color:#d5d7d7; border-radius:7px; }
+#panel-blog .blog-hub-code-preview { border-color:#dedfdf; border-radius:8px; background:#fff; }
+#panel-blog .blog-rendered-paper { border-color:#d5d7d7; border-radius:8px; box-shadow:none; }
+
+/* Existing content link QA shared with the Landing/Comparison flow. */
+.content-link-review { margin:8px 0 12px; padding:9px 10px; border:1px solid #dedfdf; border-radius:7px; background:#fafafa; }
+.content-link-review > strong { display:block; margin-bottom:3px; color:#171717; font-size:11px; }
+.content-link-review > small { display:block; color:#666; font-size:10px; line-height:1.4; }
+.content-link-status { margin:6px 0 0 !important; font-size:10px !important; line-height:1.45 !important; }
+.content-link-status.success { color:#266344 !important; }
+.content-link-status.warn { color:#765a1b !important; }
+.content-link-status.error, .content-link-404 { color:#a52222 !important; }
+.content-link-results { margin:5px 0 0; padding-left:18px; }
+.content-link-results:empty { display:none; }
+.content-link-results li { margin:3px 0; overflow-wrap:anywhere; font-size:10px; line-height:1.4; }
+/* Blog follows the shared Landing Page form, control, and CTA rhythm. */
+#panel-blog { color:#1a2f2b; font:13px/1.45 'Segoe UI',Arial,sans-serif; }
+#panel-blog h2, #panel-blog .form-card h2 { margin:16px 0 8px; color:#5e7d77; font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; }
+#panel-blog .card { margin:0 0 10px; padding:14px; border:1px solid #d6e2dd; border-radius:10px; background:#fff; box-shadow:0 1px 3px rgba(18,49,46,.04); }
+#panel-blog .form-card label, #panel-blog .import-card label { display:block; margin:0 0 10px; color:#3d5955; font-size:11px; font-weight:700; letter-spacing:0; }
+#panel-blog .form-card input:not([type="checkbox"]), #panel-blog .form-card select, #panel-blog .form-card textarea, #panel-blog .import-card input { display:block; width:100%; box-sizing:border-box; margin-top:4px; padding:8px 10px; border:1px solid #c5d5cf; border-radius:6px; background:#fafcfb; color:#1a2f2b; font:inherit; font-size:12px; }
+#panel-blog .form-card input:focus, #panel-blog .form-card select:focus, #panel-blog .form-card textarea:focus, #panel-blog .import-card input:focus { outline:none; border-color:#3a8a7a; box-shadow:0 0 0 2px rgba(58,138,122,.12); }
+#panel-blog .form-card input::placeholder, #panel-blog .import-card input::placeholder { color:#9eb5af; }
+#panel-blog button { display:block; width:100%; margin:6px 0 0; padding:10px 14px; border:0; border-radius:7px; background:#194847; color:#fff; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+#panel-blog button:hover:not(:disabled) { background:#1b5856; }
+#panel-blog button:disabled { opacity:.55; cursor:not-allowed; }
+#panel-blog button.secondary { background:#e4eeea; color:#194847; }
+#panel-blog button.secondary:hover:not(:disabled) { background:#d4e4de; }
+#panel-blog .blog-import-actions { display:grid; grid-template-columns:1fr; gap:6px; }
+#panel-blog .blog-import-actions button { width:100%; margin:0; }
+#panel-blog .blog-button-review { margin:0 0 12px; border-color:#d6e2dd; border-radius:8px; background:#fafcfb; }
+#panel-blog .blog-button-review > summary { color:#3d5955; }
+#panel-blog .blog-cta-preview-wrap { margin:0 10px 8px; }
+#panel-blog .cta-preview { border-color:#d9dfdd; border-radius:8px; background:#fafbfb; }
+#panel-blog .cta-preview-button { border-color:#222; border-radius:5px; background:#222; color:#fff; }
+#panel-blog .blog-cta-check { width:100% !important; margin:6px 0 8px !important; padding:10px 14px !important; font-size:12px !important; }
+#panel-blog .blog-category-fields, #panel-blog .blog-image-fields, #panel-blog .blog-seo-card { margin:12px 0; }
+#panel-blog .blog-category-fields h2, #panel-blog .blog-seo-card h2 { margin-top:0; }
+#panel-blog .blog-image-fields > label:first-child { margin-bottom:8px; }
+#panel-blog #blog-image-fetch { background:#194847 !important; }
+#panel-blog .blog-image-choice { border:1px solid #c5d5cf !important; border-radius:7px !important; background:#fff !important; color:#1a2f2b !important; }
+#panel-blog .blog-image-choice:hover { border-color:#3a8a7a !important; background:#f5faf8 !important; }
+#panel-blog .blog-image-choice img { object-fit:contain; background:#f4f7f5; }
+#panel-blog .blog-image-preview { width:100%; height:auto; max-height:none; object-fit:contain; border-color:#d6e2dd; }
+#panel-blog .blog-preview-actions { display:grid; gap:8px; margin:12px 0; }
+#panel-blog .blog-preview-actions button { width:100%; margin:0; }
+#panel-blog #blog-preview-status { color:#5e7d77; font-size:11px; }
+#panel-blog .blog-hub-code-preview { margin:12px 0; padding:12px 0 0; border:0; border-top:1px solid #d6e2dd; background:transparent; }
+#panel-blog .blog-hub-code-preview textarea { font:11px/1.5 ui-monospace,Consolas,monospace; resize:vertical; }
+#panel-blog .blog-hub-code-preview button { width:100%; }

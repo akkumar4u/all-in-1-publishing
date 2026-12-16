@@ -1,7 +1,1 @@
-/* "Bulk dashboard" button: opens the dashboard in a normal tab (or brings the one that is already open to the front). */
-document.getElementById('open-bulk')?.addEventListener('click', async () => {
-  const url = chrome.runtime.getURL('bulk/bulk.html');
-  const [open] = await chrome.tabs.query({ url });
-  if (open) { await chrome.tabs.update(open.id, { active: true }); await chrome.windows.update(open.windowId, { focused: true }); }
-  else await chrome.tabs.create({ url });
-});
+document.getElementById("open-bulk")?.addEventListener("click",async()=>{const t=chrome.runtime.getURL("bulk/bulk.html"),[e]=await chrome.tabs.query({url:t});e?(await chrome.tabs.update(e.id,{active:!0}),await chrome.windows.update(e.windowId,{focused:!0})):await chrome.tabs.create({url:t})});

@@ -17,17 +17,17 @@
         <button id="update-apply" type="button" style="background:#fff;color:#0b5a4a;border:0;border-radius:6px;padding:5px 10px;font-weight:700;cursor:pointer">Update now</button>
       </div>
     </div>
-    <div class="top-actions">
-      <button id="open-bulk" class="top-action bulk-action" type="button">
-        <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg></span>
-        <span>Bulk dashboard</span><span class="action-arrow" aria-hidden="true">↗</span>
-      </button>
-      <button id="clear-all" class="top-action clear-action" type="button" title="Clear everything and start blank">
-        <svg class="clear-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m2 0-.7 10H6.7L6 6m3 3v4m2-4v4"/></svg>
-        <span>Clear all</span>
-      </button>
-    </div>
-    <main>
+    <nav class="quick-icon-menu" aria-label="Extension tools">
+      <button id="open-bulk" type="button" class="menu-icon-action" title="Bulk dashboard" aria-label="Bulk dashboard"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg></button>
+      <button id="clear-all" type="button" class="menu-icon-action" title="Clear all" aria-label="Clear all"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m2 0-.7 10H6.7L6 6m3 3v4m2-4v4"/></svg></button>
+      <button type="button" class="qt-menu-item" data-tool="image" data-quick-tool="image" title="Image search" aria-label="Image search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="m4 17 5-5 3.5 3 2.5-2 5.5 5"/></svg></button>
+      <button type="button" class="qt-menu-item" data-tool="pretty" data-quick-tool="pretty" title="Pretty Content" aria-label="Pretty Content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></svg></button>
+      <button type="button" class="qt-menu-item" data-tool="contact" data-quick-tool="contact" title="Contact Form code" aria-label="Contact Form code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h7M9 16h4"/></svg></button>
+      <button type="button" class="qt-menu-item" data-tool="blog" data-quick-tool="blog" title="Blog Feed code" aria-label="Blog Feed code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5M6 8h.01M6 12h.01M6 16h.01"/></svg></button>
+      <button type="button" class="qt-menu-item" data-tool="inventory" data-quick-tool="inventory" title="Inventory wrapper code" aria-label="Inventory wrapper code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 2-6h12l2 6v5H4zM6 13h12M7 18v2m10-2v2M7.5 10h9"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg></button>
+      <button type="button" class="qt-menu-item" data-tool="hub" data-quick-tool="hub" title="Hub page code" aria-label="Hub page code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M8 16l-1.5 1.5a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0M16 8l1.5-1.5a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0" transform="translate(2 0) scale(.85)"/></svg></button>
+      <span id="extension-version" class="extension-version" aria-label="Version 1.1">V1.1</span>
+    </nav>    <main><div id="main-content">
       <!-- ══════════════════ HUB PUBLISHER — markup unchanged from the original extension ══════════════════ -->
       <div id="panel-hub">
         <div class="publisher-tabs" role="tablist" aria-label="Publishing area">
@@ -89,6 +89,7 @@
                   </optgroup>
                   <optgroup label="Enhancement">
                     <option value="enhancement:landing">Landing Page</option>
+                    <option value="enhancement:accordion">Accordion Enhancement</option>
                     <option value="enhancement:inventory">Inventory Page Optimization</option>
                     <option value="enhancement:vrp">VRP Enhancement</option>
                   </optgroup>
@@ -181,30 +182,33 @@
               <option value="blog">Blog Publishing</option>
               <option value="landing">Landing Page Publishing</option>
               <option value="vrp">VRP Page</option>
+                <option value="accordion">Accordion Enhancement</option>
             </select>
           </label>
 
-          <div class="field-group" data-publishing-types="comparison,landing">
+          <div class="field-group" data-publishing-types="comparison,landing,accordion">
             <label>
               Google Doc URL <small>(imports page details and clean content)</small>
               <input id="comparison-doc-url" type="url" placeholder="https://docs.google.com/document/d/..." autocomplete="off">
             </label>
             <button id="import-doc" class="btn-secondary" type="button">Import from Google Doc</button>
             <p id="import-status" role="status"></p>
-            <div class="cta-review" data-publishing-types="comparison,landing">
-              <label for="comparison-button-code">Button Code / CTA <small>(from the Google Doc; edit here to update it)</small></label>
-              <textarea id="comparison-button-code" rows="3" spellcheck="false" placeholder="&lt;a class=&quot;button primary-button&quot; href=&quot;/contact-us/&quot;&gt;Contact Us&lt;/a&gt;"></textarea>
-              <div class="cta-check-head"><span id="comparison-button-status" role="status">No CTA URLs checked.</span><small>Auto-checks after import or edits.</small></div>
-              <ul id="comparison-button-results" class="cta-url-results"></ul>
-            </div>
+            <div class="cta-review" data-publishing-types="comparison,landing,accordion">
+  
+  <label for="comparison-button-code">Button Code / CTA <small>(from the Google Doc; edit here to update it)</small></label>
+  <textarea id="comparison-button-code" rows="3" spellcheck="false" placeholder="&lt;a class=&quot;button primary-button&quot; href=&quot;/contact-us/&quot;&gt;Contact Us&lt;/a&gt;"></textarea>
+              <div class="cta-preview-wrap"><strong>Google Doc button preview</strong><div id="comparison-button-preview" class="cta-preview"></div></div>
+  <div class="cta-check-head"><span id="comparison-button-status" role="status">No CTA URLs checked.</span><small>Auto-checks after import or edits.</small></div>
+  <ul id="comparison-button-results" class="cta-url-results" hidden></ul>
+</div>
           </div>
 
-          <label class="field-group" data-publishing-types="comparison,landing">
+          <label class="field-group" data-publishing-types="comparison,landing,accordion">
             Page Title <span class="required">*</span>
             <input id="comparison-page-title" type="text" placeholder="e.g. 2021 Toyota Corolla vs. 2021 Toyota Camry" autocomplete="off">
           </label>
 
-          <label class="field-group" data-publishing-types="comparison,landing">
+          <label class="field-group" data-publishing-types="comparison,landing,accordion">
             Page Slug <small>(auto-fills from the Google Doc's "Page Slug" field — edit if needed)</small>
             <input id="comparison-page-slug" type="text" placeholder="e.g. 2026-toyota-highlander-vs-grand-highlander" autocomplete="off">
           </label>
@@ -222,11 +226,11 @@
             <small>VRP Enhancement updates only Lightning VRP SEO Content, Meta Title, and Meta Description. It does not add a blog feed or image.</small>
           </div>
 
-          <div id="page-enhancement-panel" class="field-group" data-publishing-types="page-enhancement" hidden>
+          <div id="page-enhancement-panel" class="field-group" data-publishing-types="page-enhancement,accordion" hidden>
             <strong>Page Enhancement</strong>
-            <small>Choose an existing page from the sitemap. Only its content, Meta Title, and Meta Description will be updated.</small>
+            <small>Choose the existing page from the sitemap. Accordion mode stores its current H1 and content, replaces the main content, and adds the old content in a Full Width Accordion panel.</small>
           </div>
-          <div id="vrp-existing-page-picker" class="field-group" data-publishing-types="landing,vrp,page-enhancement" hidden>
+          <div id="vrp-existing-page-picker" class="field-group" data-publishing-types="landing,vrp,page-enhancement,accordion" hidden>
             <label>Search pages from this website's sitemap
               <input id="vrp-page-search" type="search" placeholder="Page title or URL words" autocomplete="off">
             </label>
@@ -246,7 +250,7 @@
             </select>
           </label>
 
-          <label class="field-group" data-publishing-types="comparison,landing">
+          <label class="field-group" data-publishing-types="comparison,landing,accordion">
             Parent Page <small id="landing-parent-context">(Page Attributes → Parent)</small>
             <select id="landing-parent">
               <option value="__auto">Auto (from the page title)</option>
@@ -263,7 +267,7 @@
             <small id="landing-parent-suggest" style="display:block"></small>
           </label>
 
-          <div class="field-group" data-publishing-types="comparison,landing" id="landing-image-box">
+          <div class="field-group" data-publishing-types="comparison,landing,accordion" id="landing-image-box">
             <label for="landing-image-query">Banner image <small>(1400×500 — search text is editable)</small></label>
             <label for="landing-image-source">Image library</label>
             <select id="landing-image-source"><option value="cloudinary">Cloudinary Creative Image Library</option><option value="dealer">Dealer Inspire Image Library</option></select>
@@ -275,11 +279,11 @@
             <div id="landing-image-choices" hidden style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px"></div>
             <div id="landing-image-status" class="status"></div>
             <img id="landing-image-preview" alt="" hidden style="max-width:100%;margin-top:6px;border-radius:6px">
-            <div id="landing-image-crop-box" class="image-crop-controls" hidden><label>Vertical framing <output id="landing-image-crop-value">50%</output><input id="landing-image-crop-y" type="range" min="0" max="100" value="50"></label><label>Crop zoom <output id="landing-image-zoom-value">100%</output><input id="landing-image-zoom" type="range" min="100" max="150" value="100"></label><small>Move the image up or down in the banner. Increase zoom slightly to reveal a different crop.</small></div>
+            <div id="landing-image-crop-box" class="image-crop-controls" hidden><label>Vertical framing <output id="landing-image-crop-value">50%</output><input id="landing-image-crop-y" type="range" min="0" max="100" value="50"></label><label>Crop zoom <output id="landing-image-zoom-value">100%</output><input id="landing-image-zoom" type="range" min="100" max="150" value="100"></label><button id="landing-image-crop-reset" class="image-crop-reset" type="button">Reset framing</button><small>Drag the preview or use the slider. Zoom stays at 100% unless you change it.</small></div>
             <button type="button" id="landing-image-save" hidden style="margin-top:6px">Save image to my computer</button>
           </div>
 
-          <label class="field-group" data-publishing-types="comparison,landing">
+          <label class="field-group" data-publishing-types="comparison,landing,accordion">
             Bottom row <small>(Group 1 tickets use the contact form)</small>
             <select id="landing-bottom">
               <option value="blog">Blog feed — "More from …"</option>
@@ -292,21 +296,22 @@
             <input id="publishing-admin-url" type="url" placeholder="https://example.com/wp/wp-admin" autocomplete="off">
           </label>
 
-          <details class="optional-fields field-group" data-publishing-types="comparison,landing">
+          <details class="optional-fields field-group" data-publishing-types="comparison,landing,accordion">
             <summary>Page SEO &amp; content</summary>
-            <label class="field-group" data-publishing-types="comparison,landing">
+            <label class="field-group" data-publishing-types="comparison,landing,accordion">
               Meta Title <small>(from Google Doc, or type your own)</small>
               <input id="comparison-meta-title" type="text" placeholder="Paste or import from Google Doc" autocomplete="off">
             </label>
-            <label class="field-group" data-publishing-types="comparison,landing">
+            <label class="field-group" data-publishing-types="comparison,landing,accordion">
               Meta Description <small>(from Google Doc, or type your own)</small>
               <input id="comparison-meta-description" type="text" placeholder="Paste or import from Google Doc" autocomplete="off">
             </label>
-            <label class="field-group" data-publishing-types="comparison,landing">
+            <label class="field-group" data-publishing-types="comparison,landing,accordion">
               Content HTML <small id="content-html-hint">cleaned from the Google Doc</small>
               <textarea id="comparison-cta-body" rows="4" placeholder="&lt;p&gt;Your body copy…&lt;/p&gt;"></textarea>
+            <div class="content-link-review" data-publishing-types="comparison,landing,accordion"><strong>Links already in content</strong><small>Automatically checks after import or edits. Confirmed 404 links are removed; visible text stays.</small><p id="content-link-status" class="content-link-status" role="status"></p><ul id="content-link-results" class="content-link-results"></ul></div>
             </label>
-            <div id="content-selection" class="field-group" data-publishing-types="comparison,landing" hidden>
+            <div id="content-selection" class="field-group" data-publishing-types="comparison,landing,accordion" hidden>
               <strong>Imported Content Review</strong>
               <small>Select the sections that belong in Content HTML. Metadata and template instructions are excluded automatically.</small>
               <div id="content-selection-items"></div>
@@ -320,14 +325,14 @@
             </div>
           </details>
 
-          <div class="field-group" data-publishing-types="comparison,landing">
+          <div class="field-group" data-publishing-types="comparison,landing,accordion">
             <button id="publishing-generate" type="button">Generate Preview</button>
             <button id="publishing-save-admin" class="btn-secondary" type="button">Save WordPress URL</button>
             <p id="publishing-form-status" role="status"></p>
           </div>
         </section>
 
-        <section class="card form-card field-group" id="hub-link-card" data-publishing-types="comparison,landing">
+        <section class="card form-card field-group" id="hub-link-card" data-publishing-types="comparison,landing,accordion">
           <strong>Hub page Linking Code <small>(the button to add on the hub page)</small></strong>
           <label>Button classes <small>(empty = plain link)</small> <input id="hub-link-class" type="text" value="button primary-button" autocomplete="off" spellcheck="false"></label>
           <label>Anchor text <input id="hub-link-anchor" type="text" placeholder="Defaults to the page title" autocomplete="off"></label>
@@ -364,12 +369,6 @@
             <p class="hint">Click <strong>Copy</strong> to copy each section, then paste into the corresponding DI Page Composer row.</p>
             <div id="sections"></div>
 
-            <section id="hub-fixed-url-checks" class="hub-fixed-url-checks" aria-live="polite">
-              <strong>Fixed Hub URL checks</strong>
-              <p id="hub-fixed-url-status" role="status">URLs are checked automatically after preview generation.</p>
-              <ul id="hub-fixed-url-results" class="cta-url-results"></ul>
-            </section>
-
             <button id="open-wp" type="button">Open WordPress &amp; Fill Basics</button>
             <button id="clear" class="btn-secondary" type="button">Clear</button>
             <p id="fill-status" role="status"></p>
@@ -380,37 +379,47 @@
       <!-- ══════════════════ BLOG PUBLISHING (aka "Auto Publishing") — markup unchanged except 5 IDs prefixed blog- (admin-url, save-admin, import-status, empty, clear all also exist in the Hub panel above).
            Visibility is now driven by the Hub Type dropdown (value="blog") instead of a tab click — see applyFieldVisibility() in hub_popup.js. ══════════════════ -->
       <div id="panel-blog" hidden>
-        <p class="eyebrow">BLOG PUBLISHING</p>
-        <h1>Blog post</h1>
+        
         <section class="card form-card import-card">
-          <h2>Google Doc &amp; WordPress</h2>
+
           <label>Google Doc URL<input id="document-url" type="url" placeholder="https://docs.google.com/document/d/..." autocomplete="off"></label>
           <label>WordPress admin URL<input id="blog-admin-url" type="url" placeholder="https://example.com/wp/wp-admin" autocomplete="off"></label>
           <div class="blog-import-actions"><button id="blog-save-admin" class="secondary" type="button">Save WordPress URL</button>
-          <button id="import" type="button">Import &amp; queue blog post</button></div>
+          <button id="import" type="button">Import from Google Doc</button></div>
           <p id="blog-import-status" role="status"></p>
         </section>
-        <div id="blog-il-panel" class="il-panel content-selection" hidden>
-          <strong>Internal link suggestions</strong>
-          <small>Review suggested links from the Google Doc. Tick only the links you want added to the Blog post.</small>
-          <div id="blog-il-list" class="il-list"></div>
-          <p id="blog-il-status" role="status"></p>
-          <button id="blog-il-rescan" class="secondary" type="button">Re-check links</button>
+        <div id="blog-empty" class="field-group blog-empty-state">
+          <p>No draft is queued.</p>
+          <small>Paste a Google Doc link above to create a new blog-post draft.</small>
         </div>
-        <section class="card form-card" id="blog-category-card">
-          <h2>Category</h2>
+        <section id="draft" class="card form-card" hidden>
+          <dl class="blog-internal-fields" hidden><div><dt>Title</dt><dd id="title"></dd></div><div><dt>Slug</dt><dd id="slug"></dd></div><div><dt>Target</dt><dd id="target"></dd></div></dl>
+          <dl id="fields" class="blog-internal-fields" hidden></dl>
+          <details class="blog-button-review" id="blog-button-review" open>
+            <summary><span>Button Code / CTA</span><small id="blog-button-summary">Waiting for Google Doc import.</small></summary>
+            <textarea id="blog-button-code" rows="3" spellcheck="false" aria-label="Editable button code from the Google Doc" placeholder="Edit the button HTML or change each link’s href here"></textarea>
+            <div class="blog-cta-preview-wrap"><strong>Button preview</strong><div id="blog-button-preview" class="cta-preview"></div></div>
+            <button id="blog-button-check" class="secondary blog-cta-check" type="button">Check URLs again</button>
+            <ul id="blog-button-results" class="cta-url-results"></ul>
+          </details>
+                    <div class="field-group blog-review-fields">
+            <label for="blog-title">Post title <span class="required">*</span><input id="blog-title" type="text" autocomplete="off" placeholder="Imported from Google Doc"></label>
+            <label for="blog-slug">Slug <input id="blog-slug" type="text" autocomplete="off" placeholder="Generated from the post title"></label>
+          </div>
+          
+                  <section class="field-group blog-category-fields" id="blog-category-card">
+          <h2>Category &amp; Author</h2>
           <div class="field-group">
             <strong>Category <small>(read from the site's WordPress)</small></strong>
             <select id="blog-category"><option value="__auto">Auto — features blog → the features category</option><option value="__none">Don't set a category</option></select>
             <button id="blog-category-load" class="secondary" type="button">Load categories from WordPress</button>
             <small id="blog-category-note"></small>
+            <small id="blog-author-note" class="blog-author-note">Author: Import a Google Doc to load the author.</small>
           </div>
         </section>
-        <section class="card form-card" id="blog-image-card">
-          <div class="blog-image-heading">
-            <div class="blog-image-mark" aria-hidden="true">▧</div>
-            <div><h2>Featured image</h2><small>1000 × 400 · added above the blog post</small></div>
-          </div>
+
+                  <section class="field-group blog-image-fields" id="blog-image-card">
+          <label for="blog-image-query">Featured image <small>(1000 × 400 · added above the post)</small></label>
           <div class="field-group" id="blog-image-box">
             <label for="blog-image-source">Image library</label>
             <select id="blog-image-source"><option value="cloudinary">Cloudinary Creative Image Library</option><option value="dealer">Dealer Inspire Image Library</option></select>
@@ -424,53 +433,43 @@
             <div id="blog-image-choices" class="blog-image-choices" hidden></div>
             <div id="blog-image-status" class="status" role="status"></div>
             <div class="blog-image-preview-wrap"><img id="blog-image-preview" class="blog-image-preview" alt="" hidden></div>
-            <div id="blog-image-crop-box" class="image-crop-controls" hidden><label>Vertical framing <output id="blog-image-crop-value">50%</output><input id="blog-image-crop-y" type="range" min="0" max="100" value="50"></label><label>Crop zoom <output id="blog-image-zoom-value">100%</output><input id="blog-image-zoom" type="range" min="100" max="150" value="100"></label><small>Move the image up or down. Increase zoom slightly to reveal a different crop.</small></div>
+            <div id="blog-image-crop-box" class="image-crop-controls" hidden><label>Vertical framing <output id="blog-image-crop-value">50%</output><input id="blog-image-crop-y" type="range" min="0" max="100" value="50"></label><label>Crop zoom <output id="blog-image-zoom-value">100%</output><input id="blog-image-zoom" type="range" min="100" max="150" value="100"></label><button id="blog-image-crop-reset" class="image-crop-reset" type="button">Reset framing</button><small>Drag the preview or use the slider. Zoom stays at 100% unless you change it.</small></div>
             <button type="button" id="blog-image-save" class="secondary blog-image-save" hidden>Save image to my computer</button>
           </div>
         </section>
-        <section id="blog-empty" class="card form-card">
-          <p>No draft is queued.</p>
-          <small>Paste a Google Doc link above to create a new blog-post draft.</small>
-        </section>
-        <section id="draft" class="card form-card" hidden>
-          <dl>
-            <div><dt>Title</dt><dd id="title"></dd></div>
-            <div><dt>Slug</dt><dd id="slug"></dd></div>
-            <div><dt>Target</dt><dd id="target"></dd></div>
-          </dl>
-          <div class="blog-preview-actions"><button id="blog-generate-preview" type="button">Generate Preview</button><span id="blog-preview-status" role="status">Review the post, then generate its Hub Code.</span></div>
-          <section id="blog-hub-code-preview" class="blog-hub-code-preview" hidden>
-            <h2>Hub page Linking Code</h2>
-            <p>The link to add to a Hub page. It uses this Blog post’s title and permalink.</p>
+
+          <section class="field-group blog-seo-card">
+            <h2>Meta title &amp; description</h2>
+            <label for="blog-meta-title">Meta title<input id="blog-meta-title" type="text" autocomplete="off" placeholder="Imported from Google Doc"></label>
+            <label for="blog-meta-description">Meta description<textarea id="blog-meta-description" rows="3" placeholder="Imported from Google Doc"></textarea></label>
+          </section>
+          <div id="blog-content-selection" class="content-selection" hidden>
+            <strong>Imported Content Review</strong>
+            <small>Select the sections that belong in Content HTML. Unselected sections are left out of the WordPress post.</small>
+            <div id="blog-content-selection-items"></div>
+          </div>
+          <label class="field-group blog-content-field" for="blog-content-html">Content HTML <small>(edit or remove text before preview)</small><textarea id="blog-content-html" rows="12" spellcheck="false" placeholder="Imported Blog content from the Google Doc"></textarea></label>
+          <div class="content-link-review blog-content-link-review"><strong>Links already in content</strong><small>Automatically checks after import or edits. Confirmed 404 links are removed; visible text stays.</small><p id="blog-content-link-status" class="content-link-status" role="status"></p><ul id="blog-content-link-results" class="content-link-results"></ul></div>
+
+          <div id="blog-il-panel" class="il-panel content-selection" hidden>
+            <strong>Internal link suggestions</strong>
+            <small>Best 7 suggestions first (use “Show more” for the rest): red text in the doc, fixed phrases, and phrases matching a page on this site. Tick only links to add.</small>
+            <div id="blog-il-list" class="il-list"></div>
+            <p id="blog-il-status" role="status"></p>
+            <button id="blog-il-rescan" class="secondary" type="button">Re-check links</button>
+          </div>
+          <div class="blog-preview-actions"><button id="blog-generate-preview" type="button">Generate Preview</button><span id="blog-preview-status" role="status">Import the Doc, review the fields, then generate the preview.</span></div>
+          <section id="blog-rendered-preview" class="blog-rendered-preview" hidden><h2>Blog post preview</h2><div class="blog-rendered-paper"><img id="blog-rendered-image" class="blog-rendered-image" alt="" hidden><h1 id="blog-rendered-title"></h1><div id="blog-rendered-content" class="blog-rendered-content"></div></div></section>
+          <section id="blog-hub-code-preview" class="field-group blog-hub-code-preview" hidden>
+            <strong>Hub page Linking Code</strong>
+            <p>Copy this Blog post link into the related Hub page.</p>
             <label>Button classes<input id="blog-hub-code-class" type="text" value="button primary-button" autocomplete="off"></label>
             <label>Anchor text<input id="blog-hub-code-anchor" type="text" readonly></label>
             <label>Publish URL <small>(relative to this website)</small><input id="blog-hub-code-url" type="text" autocomplete="off"></label>
             <textarea id="blog-hub-code-output" rows="2" readonly spellcheck="false" aria-label="Generated Hub Code"></textarea>
             <button id="blog-hub-code-copy" class="secondary" type="button">Copy Hub Code</button>
           </section>
-          <h2>Imported fields</h2>
-          <dl id="fields"></dl>
-          <details class="blog-button-review" id="blog-button-review" open>
-            <summary><span>Button Code / CTA</span><small id="blog-button-summary">Waiting for Google Doc import.</small></summary>
-            <textarea id="blog-button-code" rows="3" spellcheck="false" aria-label="Editable button code from the Google Doc" placeholder="Edit the button HTML or change each link’s href here"></textarea>
-            <div class="blog-hub-link-editor"><label for="blog-hub-page">Hub page button <small>(added automatically when found)</small></label><div class="blog-hub-actions"><select id="blog-hub-page"><option value="">Loading this website’s Hub pages…</option></select><button id="blog-hub-add" class="secondary" type="button" disabled>Add Hub</button></div><button id="blog-hub-reload" class="secondary blog-hub-reload" type="button">Reload pages</button><small id="blog-hub-status">Uses the Landing page button format.</small></div>
-            <div class="blog-cta-preview-wrap"><strong>Button preview</strong><div id="blog-button-preview" class="blog-cta-preview"></div></div>
-            <button id="blog-button-check" class="secondary blog-cta-check" type="button">Check URLs again</button>
-            <ul id="blog-button-results" class="cta-url-results"></ul>
-          </details>
-          <div id="blog-content-selection" class="content-selection" hidden>
-            <strong>Choose Content HTML</strong>
-            <small>Review the formatted imported Google Doc content and select only the sections to push to WordPress.</small>
-            <div id="blog-content-selection-items"></div>
-          </div>
-          <details>
-            <summary>Blog content HTML</summary>
-            <pre id="content"></pre>
-          </details>
-          <label class="field-group" style="display:flex;align-items:center;gap:8px;">
-            <input type="checkbox" id="auto-save-draft">
-            Also save as a WordPress draft after filling
-          </label>
+          <label class="field-group blog-auto-draft" style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="auto-save-draft"> Also save as a WordPress draft after filling</label>
           <button id="fill" type="button">Open &amp; fill WordPress</button>
           <button id="blog-clear" class="secondary" type="button">Clear queued draft</button>
           <p id="status" role="status"></p>
@@ -493,18 +492,29 @@
       </details>
       -->
 
-    </main>
+      </div>
+      <div id="quick-tools-inline" hidden>
+        <div class="qt-inline-head"><strong id="qt-inline-title">Quick tool</strong><button id="qt-back" type="button" class="qt-back">← Back</button></div>
+        <section class="qt-panel active" data-panel="image"><div class="qt-card"><h2>Search images only</h2><p class="subtle">Search and download an image without starting a page or blog workflow.</p><label>Image library<select id="quick-image-source"><option value="cloudinary">Cloudinary Creative Image Library</option><option value="dealer">Dealer Inspire Image Library</option></select></label><label>Image for<select id="quick-image-purpose"><option value="landing">Landing Page — 1400 × 500</option><option value="blog">Blog — 1000 × 400</option></select></label><label>Search phrase<input id="quick-image-query" type="text" placeholder="2026 BMW X7 interior" autocomplete="off"></label><label>Alt text<input id="quick-image-alt" type="text" placeholder="Defaults to the search phrase" autocomplete="off"></label><label class="check"><input id="quick-image-choose" type="checkbox" checked> Choose the image myself</label><button id="quick-image-fetch" type="button">Search images</button><div id="quick-image-status" class="status" role="status"></div><div id="quick-image-choices" class="image-choices" hidden></div><img id="quick-image-preview" class="image-preview" alt="" hidden><div id="quick-image-crop-box" class="crop-box image-crop-controls" hidden><label>Vertical framing <output id="quick-image-crop-value">50%</output><input id="quick-image-crop-y" type="range" min="0" max="100" value="50"></label><label>Crop zoom <output id="quick-image-zoom-value">100%</output><input id="quick-image-zoom" type="range" min="100" max="150" value="100"></label><button id="quick-image-crop-reset" class="image-crop-reset" type="button">Reset framing</button><small>Drag the preview or use the slider. Zoom stays at 100% unless you change it.</small></div><button id="quick-image-save" type="button" hidden>Save image</button></div></section>
+        <section class="qt-panel" data-panel="pretty"><div class="qt-card"><h2>Pretty Content</h2><p class="subtle">Import the Google Doc to get its page fields and content, then format and copy the content.</p><label>Google Doc URL<input id="pretty-doc-url" type="url" placeholder="https://docs.google.com/document/d/..." autocomplete="off"></label><button id="pretty-import-doc" class="pretty-import-button" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.75h6l4 4v10.5H5a1.5 1.5 0 0 1-1.5-1.5v-11A2 2 0 0 1 5 2.75Z"/><path d="M11 3v4h4M7 11h6M7 14h4"/></svg><span id="pretty-import-label">Import from Google Doc</span><span class="pretty-import-arrow" aria-hidden="true">→</span></button><p id="pretty-import-status" class="status" role="status"></p><div class="pretty-doc-fields"><label>Page title<input id="pretty-page-title" type="text" autocomplete="off"></label><label>Meta title<input id="pretty-meta-title" type="text" autocomplete="off"></label><label>Slug<input id="pretty-slug" type="text" autocomplete="off"></label><label>Meta description<textarea id="pretty-meta-description" rows="3"></textarea></label><label>Button Code / CTA<textarea id="pretty-button-code" rows="4" spellcheck="false"></textarea></label><button class="copy-output" data-copy="pretty-button-code" type="button">Copy Button Code</button></div><label>Content from Google Doc<textarea id="pretty-input" rows="10" placeholder="Import a Google Doc or paste HTML here…"></textarea></label><div id="pretty-block-editor" class="pretty-block-editor" hidden><div class="pretty-block-toolbar"><strong>Content blocks to keep</strong><span id="pretty-block-count"></span></div><small>All blocks are included by default. Untick any block to remove it immediately from the content and formatted output.</small><div id="pretty-content-blocks" class="pretty-content-blocks"></div></div><div class="actions"><button id="pretty-format" type="button">Format content</button><button id="pretty-clear" class="secondary" type="button">Clear</button></div><label>Formatted output<textarea id="pretty-output" rows="12" readonly></textarea></label><button class="copy-output" data-copy="pretty-output" type="button">Copy formatted content</button></div></section>
+        <section class="qt-panel" data-panel="contact"><div class="qt-card"><h2>Contact Form Code</h2><p class="subtle">Standard Group 1 contact form shortcode.</p><textarea class="code-output" id="contact-code" rows="3" readonly>[gravityform id="3" title="true" description="true"]</textarea><button class="copy-output" data-copy="contact-code" type="button">Copy code</button></div></section>
+        <section class="qt-panel" data-panel="blog"><div class="qt-card"><h2>Blog Feed Code</h2><p class="subtle">“More from” blog feed row.</p><textarea class="code-output" id="blog-code" rows="7" readonly></textarea><button class="copy-output" data-copy="blog-code" type="button">Copy code</button></div></section>
+        <section class="qt-panel" data-panel="inventory"><div class="qt-card"><h2>Inventory Content Wrapper</h2><p class="subtle">Paste inventory content inside the max-width wrapper.</p><label>Inventory content<textarea id="inventory-input" rows="7" placeholder="Paste inventory HTML here…"></textarea></label><label>Generated code<textarea id="inventory-code" rows="10" readonly></textarea></label><button class="copy-output" data-copy="inventory-code" type="button">Copy code</button></div></section>
+        <section class="qt-panel" data-panel="hub"><div class="qt-card"><h2>Hub Page Linking Code</h2><p class="subtle">Creates the button/link snippet for a hub page.</p><label>Link text<input id="hub-anchor" type="text" placeholder="e.g. 2026 BMW X7 Overview"></label><label>Page URL<input id="hub-url" type="text" placeholder="/bmw-research/2026-bmw-x7-overview/"></label><label>Button classes<input id="hub-classes" type="text" value="button primary-button"></label><label>Generated code<textarea id="hub-code" rows="4" readonly></textarea></label><button class="copy-output" data-copy="hub-code" type="button">Copy code</button></div></section>
+      </div>    </main>
 
     <!-- Hub Publisher: original classic scripts, unchanged — they already share
          scope with each other (generateHub) and don't collide with anything else. -->
     <script src="link_rules.js"></script>
     <p class="signature">crafted by <b>Akshay</b></p>
     <script src="update_banner.js"></script>
+    <script src="quick_tools_open.js"></script>
     <script src="bulk_open.js"></script>
     <script src="clear_all.js"></script>
     <script src="timelog_popup.js"></script>
     <script src="pagecheck_popup.js"></script>
     <script src="hub_popup.js"></script>
+    <script type="module" src="quick_tools.js"></script>
     <script src="hub_link.js"></script>
     <script src="hub_parent.js"></script>
     <!-- Auto Publishing: loaded as a module so its top-level `adminUrl` /
@@ -513,6 +523,7 @@
     <script src="blog_category.js"></script>
     <script src="blog_category_popup.js"></script>
     <script type="module" src="blog_popup.js"></script>
+     <script type="module" src="links/content_link_checks.js"></script>
     <script type="module" src="links/il_popup.js"></script>
     <script type="module" src="salesforce/sf_popup.js"></script>
     <script type="module" src="vrp_pages.js"></script>
