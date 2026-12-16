@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.127 (Horizon) — Respect WordPress image dimension limit
+- Resize images proportionally when either dimension exceeds 1920px, even when the file is already under 990 KB. Preserve the existing crop/framing workflow and compression limit.
+
+
 ## 1.9.126 (Horizon) — Match Blog to the Landing workflow
 - Reordered Blog review to follow the Landing sequence: Google Doc import, CTA code, title and slug, Category/Author, image, SEO/content, links, preview, then Hub Code.
 - Reused Landing Page form and CTA preview styling in the Blog panel; author selection remains matched from the website domain.
