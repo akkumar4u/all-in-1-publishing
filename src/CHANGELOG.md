@@ -1,5 +1,6 @@
-## 1.9.130 (Horizon) — Semrush technical audit
-- Added a Semrush Audit tool to the extension menu. It loads Salesforce account/domain details, searches existing Site Audit projects, applies the 21 requested excluded checks, and reruns only after all checks are found and verified.
+## 1.9.131 (Horizon) — Salesforce ticket-driven Semrush audit
+- Added a Salesforce ticket field to the Semrush menu tool. Find triggers the existing Salesforce lookup flow and fills the account name and website automatically.
+- Search existing Site Audit projects, apply the 21 requested exclusions, and rerun only after all checks are found and verified.
 - Existing publishing actions remain separate. Missing or ambiguous projects and checks stop safely before rerun.
 
 # Changelog

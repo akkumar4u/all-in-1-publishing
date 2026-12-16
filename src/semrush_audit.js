@@ -22,39 +22,72 @@ const ACCOUNT_FIELDS = [
   "External pages or resources with 403 HTTP status code"
 ];
 const byId = id => document.getElementById(id);
+const ticketField = byId("semrush-ticket");
 const accountField = byId("semrush-account");
 const domainField = byId("semrush-domain");
 const statusField = byId("semrush-status");
 const detailField = byId("semrush-detail");
 const runButton = byId("semrush-run");
+const findTicketButton = byId("semrush-find-ticket");
+let requestedTicket = "";
+let loadedTicket = "";
 
 function setStatus(message, type = "") {
   statusField.textContent = message;
   statusField.className = `status ${type}`.trim();
 }
 
-async function loadSalesforce() {
-  setStatus("Loading the latest Salesforce ticket…");
-  chrome.runtime.sendMessage({ type: "SF_GET_STATE" }, response => {
-    const state = response?.state;
-    if (!state || state.status !== "done") {
-      setStatus("Fetch a Salesforce ticket first, or enter the account and domain above.", "error");
-      return;
-    }
-    accountField.value = state.accountName || "";
-    domainField.value = state.website || "";
-    detailField.textContent = state.ticket
-      ? `Loaded from ticket ${state.ticket}${state.subject ? ` · ${state.subject}` : ""}`
-      : "Loaded the latest Salesforce account.";
-    setStatus(accountField.value && domainField.value ? "Salesforce account and domain loaded." : "Some Salesforce fields are missing; fill them in before continuing.", accountField.value && domainField.value ? "success" : "error");
-  });
+function applySalesforceState(state) {
+  if (!state || state.ticket?.toUpperCase() !== requestedTicket) return;
+  if (state.status === "error") {
+    setStatus(state.error || "Salesforce could not fetch this ticket.", "error");
+    return;
+  }
+  if (state.status !== "done") return;
+  loadedTicket = state.ticket.toUpperCase();
+  accountField.value = state.accountName || "";
+  domainField.value = state.website || "";
+  detailField.textContent = `Loaded from ticket ${state.ticket}${state.subject ? ` · ${state.subject}` : ""}`;
+  const ready = !!(accountField.value && domainField.value);
+  runButton.disabled = !ready;
+  setStatus(ready ? "Salesforce account and website fetched." : "Salesforce did not return both the account name and website. Check the ticket in Salesforce.", ready ? "success" : "error");
 }
 
-byId("semrush-load-salesforce").addEventListener("click", loadSalesforce);
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "session" && changes.sfLookupState?.newValue?.status === "done") loadSalesforce();
+function findSalesforceTicket() {
+  const ticket = ticketField.value.trim().toUpperCase();
+  if (!ticket) {
+    setStatus("Enter a Salesforce ticket number first.", "error");
+    return;
+  }
+  requestedTicket = ticket;
+  loadedTicket = "";
+  accountField.value = "";
+  domainField.value = "";
+  detailField.textContent = "";
+  runButton.disabled = true;
+  setStatus(`Searching Salesforce for ${ticket}…`);
+  chrome.runtime.sendMessage({ type: "SF_START", ticket }, response => {
+    if (chrome.runtime.lastError || !response?.ok) {
+      setStatus(chrome.runtime.lastError?.message || response?.error || "Could not start the Salesforce lookup.", "error");
+      return;
+    }
+    setStatus(`Salesforce lookup started for ${ticket}. Waiting for its account and website…`);
+  });
+}
+findTicketButton.addEventListener("click", findSalesforceTicket);
+ticketField.addEventListener("keydown", event => { if (event.key === "Enter") findSalesforceTicket(); });
+ticketField.addEventListener("input", () => {
+  if (ticketField.value.trim().toUpperCase() === requestedTicket) return;
+  requestedTicket = "";
+  loadedTicket = "";
+  accountField.value = "";
+  domainField.value = "";
+  detailField.textContent = "";
+  runButton.disabled = true;
 });
-loadSalesforce();
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "session" && changes.sfLookupState?.newValue) applySalesforceState(changes.sfLookupState.newValue);
+});
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 function normalized(value) {
@@ -220,8 +253,8 @@ function waitForTabComplete(tabId, timeout = 30000) {
 runButton.addEventListener("click", async () => {
   const account = accountField.value.trim();
   const domain = domainField.value.trim();
-  if (!account || !domain) {
-    setStatus("Load a Salesforce ticket or enter both the account name and website.", "error");
+  if (!account || !domain || !requestedTicket || loadedTicket !== requestedTicket) {
+    setStatus("Fetch this ticket from Salesforce before starting its Site Audit.", "error");
     return;
   }
   runButton.disabled = true;
