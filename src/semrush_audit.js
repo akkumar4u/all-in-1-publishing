@@ -116,8 +116,14 @@ async function findProjectInSemrush(tabId, account, domain) {
   const result = await execute(tabId, async (accountName, siteDomain) => {
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     const norm = value => String(value || "").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
-    const search = document.querySelector('input[data-rodeo-check-id="sa-campaigns-list-search-input"], input[data-test-id="search"][placeholder*="Project name or domain" i]');
-    if (!search) return { ok: false, error: "Semrush Site Audit search box was not found. Open the Site Audit projects page and try again." };
+    const searchSelector = 'input[data-rodeo-check-id="sa-campaigns-list-search-input"], input[data-test-id="search"][placeholder*="Project name or domain" i]';
+    let search = null;
+    const searchDeadline = Date.now() + 20000;
+    while (!search && Date.now() < searchDeadline) {
+      search = document.querySelector(searchSelector);
+      if (!search) await pause(250);
+    }
+    if (!search) return { ok: false, error: `Semrush opened “${document.title || "Site Audit"}” but its project search field did not render. Current page: ${location.href}` };
     const setSearch = value => {
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
       setter ? setter.call(search, value) : search.value = value;

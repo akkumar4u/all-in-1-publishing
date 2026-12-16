@@ -1,3 +1,6 @@
+## 1.9.132 (Horizon) — Wait for Semrush Site Audit search
+- Wait for the Site Audit project search field to render after navigation instead of checking the page only once. If it remains unavailable, report the actual page title and URL for diagnosis.
+
 ## 1.9.131 (Horizon) — Salesforce ticket-driven Semrush audit
 - Added a Salesforce ticket field to the Semrush menu tool. Find triggers the existing Salesforce lookup flow and fills the account name and website automatically.
 - Search existing Site Audit projects, apply the 21 requested exclusions, and rerun only after all checks are found and verified.
