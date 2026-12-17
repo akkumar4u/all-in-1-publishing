@@ -1,3 +1,7 @@
+## 1.9.136 (Horizon) — Keep generated Blog Hub Code visible
+- Show Hub page Linking Code as soon as Blog title and URL are available, including when an existing Blog draft is reopened after filling/publishing.
+- Keep the code visible after Generate Preview and whenever its fields produce a valid link.
+
 ## 1.9.135 (Horizon) — Save the latest edited Blog CTA before WordPress
 - Flush any pending Button Code / CTA edit before opening WordPress, so the latest URL and button HTML are used in the draft.
 - Put Blog CTA preview buttons before the first H2, matching the generated Blog content.
