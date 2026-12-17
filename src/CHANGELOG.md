@@ -1,3 +1,7 @@
+## 1.9.135 (Horizon) — Save the latest edited Blog CTA before WordPress
+- Flush any pending Button Code / CTA edit before opening WordPress, so the latest URL and button HTML are used in the draft.
+- Put Blog CTA preview buttons before the first H2, matching the generated Blog content.
+
 ## 1.9.134 (Horizon) — Put Blog CTAs before the first H2
 - Place imported Blog CTA buttons before the first H2, matching the Landing Page placement.
 - Apply the same placement when CTA buttons are edited after import, so the saved draft content and preview stay in sync.
