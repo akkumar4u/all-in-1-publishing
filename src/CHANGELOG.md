@@ -1,3 +1,7 @@
+## 1.9.134 (Horizon) — Put Blog CTAs before the first H2
+- Place imported Blog CTA buttons before the first H2, matching the Landing Page placement.
+- Apply the same placement when CTA buttons are edited after import, so the saved draft content and preview stay in sync.
+
 ## 1.9.133 (Horizon) — Match current Semrush check labels
 - Updated the 21 excluded-check names to match Semrush’s current labels, including HTTPS singular, H1/title wording, and the separate outgoing internal/external nofollow checks.
 
